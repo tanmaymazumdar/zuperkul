@@ -1,24 +1,21 @@
-import logo from './logo.svg'
+import { BrowserRouter } from 'react-router-dom'
+import { Switch, Route, Redirect } from 'react-router'
 
-function App() {
+import { useApp } from './context'
+import SigninPage from './pages/signin'
+import HomePage from './pages/home'
+
+export default function App() {
+  const { state } = useApp()
+
   return (
-    <div className='App'>
-      <header className='App-header'>
-        <img src={logo} className='App-logo' alt='logo' />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className='App-link'
-          href='https://reactjs.org'
-          target='_blank'
-          rel='noopener noreferrer'
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <Switch>
+        <Route exact to='/signin' component={SigninPage} />
+        <Route exact to='/' component={HomePage} />
+      </Switch>
+
+      {!state.user && !state.user?.token && <Redirect to='/signin' />}
+    </BrowserRouter>
   )
 }
-
-export default App
