@@ -3,10 +3,13 @@ import { render } from 'react-dom'
 
 import './index.css'
 import App from './App'
+import { AppProvider } from './context'
 import reportWebVitals from './reportWebVitals'
 
 render(
-  <App />,
+  <AppProvider>
+    <App />
+  </AppProvider>,
   document.getElementById('root'),
 )
 
