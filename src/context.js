@@ -30,15 +30,16 @@ export function AppProvider(props) {
     'xxyxxxxyxxyxxxxy4xxxyxxxyxxxxyxxyxxxyxxx'
       .replace(/[xy]/g, c => {
         var r = (Math.random() * 1000) | 0,
-          v = c == 'x' ? r : (r & 0x3) | 0x8
+          v = c === 'x' ? r : (r & 0x3) | 0x8
         return v.toString(16)
       })
       .substr(0, 67)
 
   async function addItem(body) {
+    const _id = id().substring(0, 20)
     collection
-      .doc(id())
-      .set({ ...body })
+      .doc(_id)
+      .set({ ...body, id: _id })
       .then(_ => {
         console.log('Document successfully written!')
       })
