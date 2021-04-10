@@ -55,7 +55,9 @@ export function AppProvider(props) {
       res = doc.data()
     }
 
-    let contents = await collection.where('parent_id', '==', id).get()
+    let contents = await collection
+      .where('parent_id', '==', id) /*.orderBy('created_at', 'desc')*/
+      .get()
     return {
       ...res,
       contents: contents.docs.map(d => d.data()),
@@ -75,12 +77,13 @@ export function AppProvider(props) {
       })
   }
 
-  async function deleteItem(id) {
+  async function deleteItem(id, cb) {
     collection
       .doc(id)
       .delete()
       .then(_ => {
         console.log('Document successfully deleted!')
+        cb()
       })
       .catch(error => {
         console.error('Error removing document: ', error)
