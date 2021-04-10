@@ -11,8 +11,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <Switch>
+        <Route to='/:id' component={HomePage} />
+        <Route to='/' component={HomePage} />
         <Route exact to='/signin' component={SigninPage} />
-        <Route exact to='/' component={HomePage} />
       </Switch>
 
       {!state.user && !state.user?.token && <Redirect to='/signin' />}
