@@ -2,15 +2,7 @@ import MatterLoader from './MatterLoader'
 import EditModeWrapper from './EditModeWrapper'
 
 function pageWrapper(item, body, _) {
-  return item?.disable ? (
-    <div className='disabled-page'>[Page Disabled]</div>
-  ) : (
-    <div className='page explore-page'>
-      <div className='content'>
-        <div className='explore-page-body'>{body}</div>
-      </div>
-    </div>
-  )
+  return item?.disable ? <div className='disabled-page'>[Page Disabled]</div> : body
 }
 
 export default function PageElement(props) {
