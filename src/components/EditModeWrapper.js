@@ -18,7 +18,10 @@ export default function EditModeWrapper(props) {
   const [showCardAdder, toggleCardAdder] = useState(false) // eslint-disable-line
   const [menu, toggleMenu] = useState(false) // eslint-disable-line
   const allowAddCard = item?.type === 'card-container'
-  const allowAddElement = ['page', 'grid'].indexOf(item?.type) >= 0
+  const allowAddElement =
+    ['page', 'grid'].indexOf(
+      item?.type === 'post-page' || item?.type === 'postmini-page' ? '' : item.type,
+    ) >= 0
 
   const addGrid = () => {
     addItem({
@@ -34,10 +37,11 @@ export default function EditModeWrapper(props) {
   const addPost = mini => {
     addItem({
       parent_id: item.id,
-      type: mini ? 'post-mini' : 'post',
+      type: mini ? 'postmini-page' : 'post-page',
       title: 'Untitled',
       ...(!mini ? { description: 'Your description' } : {}),
       cssClass: 'bg-cyan-300',
+      element: 'PostElement',
       created_at: Date.now(),
     })
 
@@ -81,11 +85,23 @@ export default function EditModeWrapper(props) {
       )}
 
       {showPrompt === 'properties' && (
-        <ElementProperties item={props.item} closeRequested={_ => togglePrompt(false)} />
+        <ElementProperties
+          item={props.item}
+          closeRequested={_ => {
+            togglePrompt(false)
+            reloadParent.setReload(++reloadParent.reload)
+          }}
+        />
       )}
 
       {showNotes && (
-        <ElementNotesEditor item={props.item} closeRequested={_ => toggleNotes(false)} />
+        <ElementNotesEditor
+          item={props.item}
+          closeRequested={_ => {
+            toggleNotes(false)
+            reloadParent.setReload(++reloadParent.reload)
+          }}
+        />
       )}
 
       <div
@@ -259,7 +275,7 @@ export default function EditModeWrapper(props) {
                         viewBox='0 0 20 20'
                       >
                         <path
-                          fuleRule='evenodd'
+                          fillRule='evenodd'
                           d='M8 7a.5.5 0 0 1 .5.5V9H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V10H6a.5.5 0 0 1 0-1h1.5V7.5A.5.5 0 0 1 8 7z'
                         />
                         <path d='M4 1.5H3a2 2 0 0 0-2 2V14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3.5a2 2 0 0 0-2-2h-1v1h1a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1h1v-1z' />
@@ -287,7 +303,7 @@ export default function EditModeWrapper(props) {
                       >
                         <path d='M5.5 5.5A.5.5 0 016 6v6a.5.5 0 01-1 0V6a.5.5 0 01.5-.5zm2.5 0a.5.5 0 01.5.5v6a.5.5 0 01-1 0V6a.5.5 0 01.5-.5zm3 .5a.5.5 0 00-1 0v6a.5.5 0 001 0V6z'></path>
                         <path
-                          fuleRule='evenodd'
+                          fillRule='evenodd'
                           d='M14.5 3a1 1 0 01-1 1H13v9a2 2 0 01-2 2H5a2 2 0 01-2-2V4h-.5a1 1 0 01-1-1V2a1 1 0 011-1H6a1 1 0 011-1h2a1 1 0 011 1h3.5a1 1 0 011 1v1zM4.118 4L4 4.059V13a1 1 0 001 1h6a1 1 0 001-1V4.059L11.882 4H4.118zM2.5 3V2h11v1h-11z'
                         ></path>
                       </svg>
