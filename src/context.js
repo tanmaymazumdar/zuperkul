@@ -13,13 +13,13 @@ export function AppProvider(props) {
   if (firebase && firebase.apps.length === 0) {
     // Initialize Firebase
     firebase.initializeApp({
-      apiKey: 'AIzaSyBIhN5343bYZMfh5opFOjD3mjDNthDgiwY',
-      authDomain: 'zuperkulblog-10ae9.firebaseapp.com',
-      projectId: 'zuperkulblog-10ae9',
-      storageBucket: 'zuperkulblog-10ae9.appspot.com',
-      messagingSenderId: '278599995083',
-      appId: '1:278599995083:web:0d82deff8c0552ec4ad54e',
-      measurementId: 'G-PSNBYEMSFM',
+      apiKey: process.env.REACT_APP_KEY,
+      authDomain: process.env.REACT_APP_AUTH_DOMAIN,
+      projectId: process.env.REACT_APP_PROJECT_ID,
+      storageBucket: process.env.REACT_APP_STORAGE_BUCKET,
+      messagingSenderId: process.env.REACT_APP_MESSAGING_SENDER_ID,
+      appId: process.env.REACT_APP_APP_ID,
+      measurementId: process.env.REACT_APP_MEASUREMENT_ID,
     })
   }
 
