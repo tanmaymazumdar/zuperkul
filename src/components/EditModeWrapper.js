@@ -87,9 +87,9 @@ export default function EditModeWrapper(props) {
       {showPrompt === 'properties' && (
         <ElementProperties
           item={props.item}
-          closeRequested={_ => {
+          closeRequested={_reload => {
             togglePrompt(false)
-            reloadParent.setReload(++reloadParent.reload)
+            _reload && reloadParent.setReload(++reloadParent.reload)
           }}
         />
       )}
