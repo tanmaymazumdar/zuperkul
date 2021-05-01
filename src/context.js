@@ -117,9 +117,7 @@ export function AppProvider(props) {
       res = doc.data()
     }
 
-    let contents = await collection
-      .where('parent_id', '==', id) /*.orderBy('created_at', 'desc')*/
-      .get()
+    let contents = await collection.where('parent_id', '==', id).orderBy('created_at', 'desc').get()
     return {
       ...res,
       contents: contents.docs.map(d => d.data()),
