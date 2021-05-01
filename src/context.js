@@ -14,11 +14,24 @@ const id = _ =>
     .substr(0, 67)
 
 export function EditorProvider(props) {
-  const { db } = props
-  const collection = db.collection()
+  if (firebase && firebase.apps.length === 0) {
+    // Initialize Firebase
+    firebase.initializeApp({
+      apiKey: process.env.REACT_APP_KEY,
+      authDomain: process.env.REACT_APP_AUTH_DOMAIN,
+      projectId: process.env.REACT_APP_PROJECT_ID,
+      storageBucket: process.env.REACT_APP_STORAGE_BUCKET,
+      messagingSenderId: process.env.REACT_APP_MESSAGING_SENDER_ID,
+      appId: process.env.REACT_APP_APP_ID,
+      measurementId: process.env.REACT_APP_MEASUREMENT_ID,
+    })
+  }
+
+  const db = firebase.firestore()
+  const collection = db.collection('iofiles')
 
   async function getIOFiles() {
-    const contents = await collection('iofiles').get()
+    const contents = await collection.get()
 
     return contents.docs.map(d => d.data())
   }
