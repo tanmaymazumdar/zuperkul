@@ -1,5 +1,4 @@
-import { BrowserRouter } from 'react-router-dom'
-import { Switch, Route, Redirect } from 'react-router'
+import { BrowserRouter, Switch, Route, Redirect } from 'react-router-dom'
 
 import { useApp } from './context'
 import SigninPage from './pages/signin'
@@ -11,8 +10,8 @@ export default function App() {
   return (
     <BrowserRouter>
       <Switch>
-        <Route path='/:id' component={HomePage} />
         <Route path='/' component={HomePage} />
+        <Route path='/:id' component={HomePage} />
         <Route exact path='/signin' component={SigninPage} />
       </Switch>
 
