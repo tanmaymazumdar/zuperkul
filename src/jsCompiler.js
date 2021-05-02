@@ -28,7 +28,7 @@ export default function compile(element) {
 
     if (compiledCode) {
       try {
-        var renderFunc = eval(compiledCode.code) || null
+        var renderFunc = eval(compiledCode.code) || null // eslint-disable-line
         cache = {
           ...cache,
           render: renderFunc,
