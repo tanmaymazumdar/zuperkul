@@ -435,14 +435,16 @@ function FileExplorer(props) {
 }
 
 function CodeEditors() {
-  const { navigation } = useEditor()
+  const { navigation, updateIOFiles } = useEditor()
   const [fileSelected, setFileSelection] = useState(null)
   let fs = { ...fileSelected }
 
   if (fs && fs.value) fs.value = atob(`${fs.value}`)
 
   function handleEditorChange(value) {
-    // console.log(value)
+    // TODO: Delay the updation to a 2 sec, also,
+    // cancel the old api call if any.
+    updateIOFiles(fileSelected.id, { ...fileSelected, value: btoa(value) })
   }
 
   return (
