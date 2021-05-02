@@ -269,6 +269,8 @@ function FileExplorer(props) {
         ref={inputMode}
         onKeyUp={e => {
           if (e.key === 'Enter') {
+            delete i.isNewlyCreated
+
             setFiles(
               [...files].map(d => ({
                 ...d,
@@ -298,7 +300,7 @@ function FileExplorer(props) {
             props?.onFileSelected?.(i)
             setFile(i.id)
           } else {
-            setFiles([...files].filter(d => d.id !== 'new__file'))
+            setFiles([...files].filter(d => !(typeof d.id === 'number' && d.isEditMode)))
           }
         }}
         className={i.isEditMode ? 'file__input' : 'file__input hidden'}
@@ -328,12 +330,13 @@ function FileExplorer(props) {
                 setFiles([
                   ...files,
                   {
-                    id: 'new__file',
+                    id: Date.now(),
                     type: 'file',
                     name: '',
                     isEditMode: true,
                     path: './components/',
                     lang: 'javascript',
+                    isNewlyCreated: true,
                   },
                 ])
                 inputMode.current && inputMode.current.focus()
