@@ -77,6 +77,16 @@ export function EditorProvider(props) {
       })
   }
 
+  function debounce(func, delay) {
+    let debounceTimer
+    return function () {
+      const context = this
+      const args = arguments
+      clearTimeout(debounceTimer)
+      debounceTimer = setTimeout(() => func.apply(context, args), delay)
+    }
+  }
+
   return (
     <EditorContext.Provider
       {...props}
@@ -85,6 +95,7 @@ export function EditorProvider(props) {
         addIOFiles,
         deleteIOFiles,
         updateIOFiles,
+        debounce,
         navigation: { item, setItem },
       }}
     />
