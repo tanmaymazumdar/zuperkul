@@ -14,6 +14,8 @@ const id = _ =>
     .substr(0, 67)
 
 export function EditorProvider(props) {
+  const [item, setItem] = useState('files')
+
   if (firebase && firebase.apps.length === 0) {
     // Initialize Firebase
     firebase.initializeApp({
@@ -78,7 +80,13 @@ export function EditorProvider(props) {
   return (
     <EditorContext.Provider
       {...props}
-      value={{ getIOFiles, addIOFiles, deleteIOFiles, updateIOFiles }}
+      value={{
+        getIOFiles,
+        addIOFiles,
+        deleteIOFiles,
+        updateIOFiles,
+        navigation: { item, setItem },
+      }}
     />
   )
 }

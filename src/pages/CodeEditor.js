@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 import Editor from '@monaco-editor/react'
 
@@ -17,42 +17,6 @@ const EXPLORER = [
     name: 'components',
     path: './components',
   },
-  // {
-  //   id: 3,
-  //   type: 'file',
-  //   name: 'PageElement.js',
-  //   path: './components/PageElement',
-  // },
-  // {
-  //   id: 4,
-  //   type: 'file',
-  //   name: 'GridElement.js',
-  //   path: './components/GridElement',
-  // },
-  // {
-  //   id: 5,
-  //   type: 'file',
-  //   name: 'PostElement.js',
-  //   path: './components/PostElement',
-  // },
-  // {
-  //   id: 6,
-  //   type: 'file',
-  //   name: 'PostPageElement.js',
-  //   path: './components/PostPageElement',
-  // },
-  // {
-  //   id: 7,
-  //   type: 'file',
-  //   name: 'EditModeWrapper.js',
-  //   path: './components/EditModeWrapper',
-  // },
-  // {
-  //   id: 8,
-  //   type: 'file',
-  //   name: 'ElementProperties.js',
-  //   path: './components/ElementProperties',
-  // },
 ]
 
 const AppRoot = styled.div`
@@ -118,6 +82,10 @@ const Div = styled.div`
     flex-direction: column;
     background: #eaeaea;
 
+    button.is__active {
+      opacity: 1;
+    }
+
     button {
       background-image: none;
       height: 50px;
@@ -134,6 +102,7 @@ const Div = styled.div`
       background-repeat: no-repeat;
       cursor: pointer;
       opacity: 0.6;
+      outline: none;
 
       svg {
         margin: auto;
@@ -156,9 +125,28 @@ const Div = styled.div`
   }
 
   .explorer {
-    width: 300px;
+    width: 250px;
     height: 100vh;
     background: #f3f3f3;
+
+    .file__input {
+      user-select: none;
+      margin: 0;
+      overflow: visible;
+      outline: none;
+      font: inherit;
+      border: 1px solid #4288fd66;
+      padding: 2px 1px;
+      margin-left: -2px;
+      color: #616161;
+      background: #fff;
+      flex-grow: 1;
+      height: 100%;
+      width: 100%;
+      position: relative;
+      box-sizing: border-box;
+      font-size: 12px;
+    }
 
     .files__or__folders.is__active {
       background-color: #4299e1 !important;
@@ -201,7 +189,7 @@ const Div = styled.div`
   }
 
   .editor {
-    width: 100%;
+    width: calc(100% - 250px);
     height: 100vh;
   }
 `
@@ -210,11 +198,12 @@ function FileExplorer(props) {
   const { getIOFiles } = useEditor()
   const [files, setFiles] = useState([...EXPLORER])
   const [fileSelected, setFile] = useState(null)
+  const inputMode = useRef()
 
   async function fetchData() {
-    const data = await getIOFiles()
+    let data = await getIOFiles()
+    data = data.sort((a, b) => (a.name > b.name ? 1 : -1))
     let _files = [...files]
-    // setFiles([...files, ..._files])
     for (let item of [...data]) if (!_files.find(d => d.id === item.id)) _files.push(item)
 
     setFiles(_files)
@@ -232,14 +221,8 @@ function FileExplorer(props) {
         background: i.type === 'root' ? '#80808033' : '',
         // color: fileSelected === i.id ? '#fff' : '#555',
       }}
-      onClick={ev => {
-        if (i.type === 'file') {
-          props?.onFileSelected?.(i)
-          setFile(i.id)
-        }
-      }}
     >
-      {(i.type === 'root' || i.type === 'folder') && (
+      {i.type === 'folder' && (
         <span className='mr-1 icons' style={{ marginTop: '4px' }}>
           <svg width='16' height='16' viewBox='0 0 16 16'>
             <path
@@ -265,17 +248,68 @@ function FileExplorer(props) {
       )}
 
       {i.type === 'file' && (
-        <span className='mr-1 ml-6' style={{ marginTop: '4px' }}>
+        <span
+          className='mr-1 ml-6'
+          style={{ marginTop: '4px' }}
+          onClick={_ => {
+            if (i.type === 'file') {
+              props?.onFileSelected?.(i)
+              setFile(i.id)
+            }
+          }}
+        >
           <svg viewBox='-40 -40 586 586' width='14' height='14' fill='#E79627'>
             <path d='M412.226 385.563c28.065 37.511-46.893 64.77-77.11 10.559l-41.05 23.822 2.516 4.167c15.464 26.04 39.62 41.294 72.27 45.673 71.481 8.55 118.148-37.034 92.817-101.767C443.667 331 396.5 324 369 305.75c-16.172-9.422-12.806-29.364.183-37.365 10.102-6.222 33.317-7.01 45.274 17.786l39.28-25.317C422.75 205 349.5 216.25 327.544 241.627 297.688 276.702 306.228 315.85 332.5 341c20.434 19.561 52.501 26.202 79.726 44.563zm-185.588 79.069c22.63-9.153 35.904-28.074 39.416-56.202.305-2.848.508-184.599.508-184.599h-49.788l-.36 179.779c-1.164 11.64-8.122 19.983-18.289 21.619-17.347 2.791-28.911-2.26-40.963-24.826l-40.535 24.508c17.373 40.839 69.745 55.838 110.011 39.72zM44.873 0h422.254C491.987 0 512 20.013 512 44.873v422.254c0 24.86-20.013 44.873-44.873 44.873H44.873C20.013 512 0 491.987 0 467.127V44.873C0 20.013 20.013 0 44.873 0z'></path>
           </svg>
         </span>
       )}
 
-      <h4 className=' flex flex-grow cursor-pointer'>{i.name}</h4>
+      <input
+        type='text'
+        ref={inputMode}
+        onKeyUp={e => {
+          if (e.key === 'Enter') {
+            setFiles(
+              [...files].map(d => ({
+                ...d,
+                isEditMode: false,
+                name: d.id === i.id ? e.target.value : d.name,
+              })),
+            )
+
+            // TODO: Save file name into DB
+          }
+        }}
+        onBlur={e => {
+          setFiles(
+            [...files].map(d => ({
+              ...d,
+              isEditMode: false,
+              name: d.id === i.id ? e.target.value : d.name,
+            })),
+          )
+          // TODO: Save file name into DB
+        }}
+        className={i.isEditMode ? 'file__input' : 'file__input hidden'}
+      />
+      <h4
+        className={
+          'flex flex-grow' +
+          (i.type === 'root' ? ' uppercase font-medium text-gray-500 ml-1' : ' cursor-pointer') +
+          (i.isEditMode ? ' hidden' : '')
+        }
+        onClick={_ => {
+          if (i.type === 'file') {
+            props?.onFileSelected?.(i)
+            setFile(i.id)
+          }
+        }}
+      >
+        {i.name}
+      </h4>
 
       <span className='controls mr-2'>
-        {(i.type === 'root' || i.type === 'folder') && (
+        {i.type === 'folder' && (
           <>
             <button aria-label='add file'>
               <svg
@@ -313,9 +347,17 @@ function FileExplorer(props) {
               </button> */}
           </>
         )}
-        {(i.type === 'folder' || i.type === 'file') && (
+        {i.type === 'file' && !i.isEditMode && (
           <>
-            <button aria-label='rename'>
+            <button
+              aria-label='rename'
+              onClick={_ => {
+                _.preventDefault()
+                inputMode.current.value = i.name
+                inputMode.current.focus()
+                setFiles([...files].map(d => ({ ...d, isEditMode: d.id === i.id })))
+              }}
+            >
               <svg
                 width='14'
                 height='14'
@@ -330,7 +372,15 @@ function FileExplorer(props) {
                 ></path>
               </svg>
             </button>
-            <button aria-label='remove'>
+            <button
+              aria-label='remove'
+              onClick={_ => {
+                _.preventDefault()
+                setFiles([...files].filter(d => d.id !== i.id))
+
+                // TODO: Save file name into DB
+              }}
+            >
               <svg
                 width='14'
                 height='14'
@@ -355,13 +405,14 @@ function FileExplorer(props) {
 }
 
 function CodeEditors() {
+  const { navigation } = useEditor()
   const [fileSelected, setFileSelection] = useState(null)
   let fs = { ...fileSelected }
 
   if (fs && fs.value) fs.value = atob(`${fs.value}`)
 
   function handleEditorChange(value) {
-    console.log(value)
+    // console.log(value)
   }
 
   return (
@@ -374,6 +425,8 @@ function CodeEditors() {
             data-tip='true'
             data-noexpand='true'
             currentitem='false'
+            className={navigation.item === 'files' ? 'is__active' : ''}
+            onClick={_ => navigation.setItem('files')}
           >
             <svg
               width='24px'
@@ -396,6 +449,8 @@ function CodeEditors() {
             data-tip='true'
             data-noexpand='true'
             currentitem='false'
+            className={navigation.item === 'settings' ? 'is__active' : ''}
+            onClick={_ => navigation.setItem('settings')}
           >
             <svg
               width='24'
@@ -414,15 +469,15 @@ function CodeEditors() {
           </button>
         </div>
         <div className='main'>
-          <div className='explorer'>
+          <div className={'explorer' + (navigation.item === 'files' ? '' : ' hidden')}>
             <FileExplorer onFileSelected={file => setFileSelection(file)} />
           </div>
-          <div className='editor'>
+          <div className={'editor' + (navigation.item === 'files' ? '' : ' hidden')}>
             {fs && Object.keys(fs).length > 0 && (
               <Editor
                 className='inline-block'
                 height='100%'
-                width='980px'
+                width='100%'
                 defaultLanguage={fs?.lang}
                 defaultValue={fs.value ? fs.value : ''}
                 value={fs.value ? fs.value : ''}
@@ -435,12 +490,11 @@ function CodeEditors() {
                   autoClosingQuotes: 'always',
                 }}
                 onChange={handleEditorChange}
-                // onMount={handleEditorDidMount}
-                // beforeMount={handleEditorWillMount}
-                // onValidate={handleEditorValidation}
               />
             )}
           </div>
+
+          {navigation.item === 'settings' && <div>[todo] Setting Panel</div>}
         </div>
       </div>
     </Div>
