@@ -278,17 +278,28 @@ function FileExplorer(props) {
             )
 
             // TODO: Save file name into DB
+
+            props?.onFileSelected?.(i)
+            setFile(i.id)
           }
         }}
         onBlur={e => {
-          setFiles(
-            [...files].map(d => ({
-              ...d,
-              isEditMode: false,
-              name: d.id === i.id ? e.target.value : d.name,
-            })),
-          )
-          // TODO: Save file name into DB
+          if (e.target.value) {
+            setFiles(
+              [...files].map(d => ({
+                ...d,
+                isEditMode: false,
+                name: d.id === i.id ? e.target.value : d.name,
+              })),
+            )
+
+            // TODO: Save file name into DB
+
+            props?.onFileSelected?.(i)
+            setFile(i.id)
+          } else {
+            setFiles([...files].filter(d => d.id !== 'new__file'))
+          }
         }}
         className={i.isEditMode ? 'file__input' : 'file__input hidden'}
       />
@@ -311,7 +322,23 @@ function FileExplorer(props) {
       <span className='controls mr-2'>
         {i.type === 'folder' && (
           <>
-            <button aria-label='add file'>
+            <button
+              aria-label='add file'
+              onClick={_ => {
+                setFiles([
+                  ...files,
+                  {
+                    id: 'new__file',
+                    type: 'file',
+                    name: '',
+                    isEditMode: true,
+                    path: './components/',
+                    lang: 'javascript',
+                  },
+                ])
+                inputMode.current && inputMode.current.focus()
+              }}
+            >
               <svg
                 width='14'
                 height='14'
