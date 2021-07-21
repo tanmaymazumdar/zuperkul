@@ -2,8 +2,6 @@ import { useState } from 'react'
 
 import { useApp } from '../context'
 import ElementProperties from './ElementProperties'
-import ElementNotesEditor from './ElementNotesEditor'
-import ChildCardAdder from './ChildCardAdder'
 
 export default function EditModeWrapper(props) {
   const { edit, addItem, deleteItem, reloadParent } = useApp()
@@ -14,10 +12,7 @@ export default function EditModeWrapper(props) {
 
   const [message, setMessage] = useState(null) // eslint-disable-line
   const [showPrompt, togglePrompt] = useState('') // eslint-disable-line
-  const [showNotes, toggleNotes] = useState(false) // eslint-disable-line
-  const [showCardAdder, toggleCardAdder] = useState(false) // eslint-disable-line
   const [menu, toggleMenu] = useState(false) // eslint-disable-line
-  const allowAddCard = item?.type === 'card-container'
   const allowAddElement =
     ['page', 'grid', 'masonry'].indexOf(
       item?.type === 'post-page' || item?.type === 'postmini-page' ? '' : item.type,
@@ -107,16 +102,6 @@ export default function EditModeWrapper(props) {
         />
       )}
 
-      {showNotes && (
-        <ElementNotesEditor
-          item={props.item}
-          closeRequested={_ => {
-            toggleNotes(false)
-            reloadParent.setReload(++reloadParent.reload)
-          }}
-        />
-      )}
-
       <div
         // className={'edit-mode-content block' + (props.className ? ` ${props.className} pt-7` : '')}
         className={`edit-mode-content block${props.className ? ` ${props.className} pt-7` : ''}`}
@@ -131,30 +116,6 @@ export default function EditModeWrapper(props) {
       >
         <span className='text-sm px-2 text-true-gray-500'>[{item.type}]</span>
         <div className='rbuttons float-right pr-1 pt-1'>
-          {allowAddCard && (
-            <span
-              className='text-gray-800 inline-flex justify-center w-6 pt-1 cursor-pointer hover:bg-gray-900'
-              title='add card'
-              onClick={_ => toggleCardAdder(!showCardAdder)}
-            >
-              <svg
-                xmlns='http://www.w3.org/2000/svg'
-                fill='currentColor'
-                className='bi bi-plus'
-                viewBox='0 0 16 16'
-                width='16'
-                height='16'
-                id='plus'
-              >
-                <path d='M8 4a.5.5 0 01.5.5v3h3a.5.5 0 010 1h-3v3a.5.5 0 01-1 0v-3h-3a.5.5 0 010-1h3v-3A.5.5 0 018 4z'></path>
-              </svg>
-            </span>
-          )}
-
-          {showCardAdder && (
-            <ChildCardAdder closeRequested={_ => toggleCardAdder(false)} item={item} />
-          )}
-
           {allowAddElement && (
             <span
               className='text-gray-800 inline-flex justify-center w-6 cursor-pointer hover:bg-gray-900 hover:text-warm-gray-50'

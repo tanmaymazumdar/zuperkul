@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import Editor from '@monaco-editor/react'
 
 import { useApp } from '../context'
-import data from '../components_data1'
+import data from '../components_data'
 
 export default function ElementProperties(props) {
   let { item } = props

@@ -2,41 +2,37 @@
   "name": "zuperkul",
   "version": "0.1.0",
   "private": true,
+  "scripts": {
+    "build:old": "react-scripts build",
+    "start:old": "react-scripts start",
+    "test:old": "react-scripts test",
+    "build": "GENERATE_SOURCEMAP=false craco build",
+    "start": "craco start"
+  },
   "dependencies": {
-    "@babel/preset-env": "^7.13.15",
-    "@babel/preset-react": "^7.13.13",
-    "@babel/standalone": "^7.13.17",
     "@craco/craco": "^6.1.1",
     "@monaco-editor/react": "^4.1.3",
-    "@testing-library/jest-dom": "^5.11.10",
-    "@testing-library/react": "^11.2.6",
-    "@testing-library/user-event": "^12.8.3",
     "dayjs": "^1.10.4",
     "marked": "^2.1.3",
-    "node-sass": "^5.0.0",
     "react": "^17.0.2",
     "react-dom": "^17.0.2",
     "react-router": "^5.2.0",
     "react-router-dom": "^5.2.0",
     "react-scripts": "4.0.3",
-    "styled-components": "^5.2.3",
     "web-vitals": "^1.1.1"
   },
   "devDependencies": {
+    "@babel/preset-env": "^7.13.15",
+    "@babel/preset-react": "^7.13.13",
+    "@babel/standalone": "^7.13.17",
     "@tailwindcss/postcss7-compat": "^2.0.4",
+    "@testing-library/jest-dom": "^5.11.10",
+    "@testing-library/react": "^11.2.6",
+    "@testing-library/user-event": "^12.8.3",
     "autoprefixer": "^9.8.6",
     "postcss": "^7.0.35",
     "prettier": "^2.2.1",
     "tailwindcss": "npm:@tailwindcss/postcss7-compat@^2.0.4"
-  },
-  "scripts": {
-    "start:old": "react-scripts start",
-    "build:old": "react-scripts build",
-    "test:old": "react-scripts test",
-    "start": "craco start",
-    "build": "GENERATE_SOURCEMAP=false craco build",
-    "test": "craco test",
-    "eject": "react-scripts eject"
   },
   "eslintConfig": {
     "extends": [

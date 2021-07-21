@@ -2,16 +2,12 @@ import DynamicElement from './DynamicElement'
 import GridElement from './GridElement'
 import MarkdownElement from './MarkdownElement'
 import PageElement from './PageElement'
-import PostPageElement from './PostPageElement'
 
 export default function MatterView(props) {
   const getContent = item => {
     switch (item.type) {
       case 'page':
         return <PageElement {...props} />
-      case 'post-page':
-      case 'postmini-page':
-        return <PostPageElement {...props} />
       case 'grid':
         return <GridElement {...props} />
       case 'masonry':

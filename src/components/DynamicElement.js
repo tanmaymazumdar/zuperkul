@@ -6,7 +6,6 @@ import ElementProperties from './ElementProperties'
 import GridElement from './GridElement'
 import PageElement from './PageElement'
 import PostElement from './PostElement'
-import PostPageElement from './PostPageElement'
 import MarkdownElement from './MarkdownElement'
 import MasonryElement from './MasonryElement'
 import TileElement from './TileElement'
@@ -31,7 +30,6 @@ export default function DynamicElement(props) {
               GridElement,
               PageElement,
               PostElement,
-              PostPageElement,
               MarkdownElement,
               MasonryElement,
               TileElement,
