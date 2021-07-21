@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import Editor from '@monaco-editor/react'
 
 import { useApp } from '../context'
-import data from '../components_data'
+import data from '../components_data1'
 
 export default function ElementProperties(props) {
   let { item } = props
@@ -21,18 +21,30 @@ export default function ElementProperties(props) {
       }
     })
 
+  let _data = {}
+
+  Object.keys(props.item)
+    .filter(d => ['id', 'parent_id', 'element', 'created_at'].indexOf(d) === -1)
+    .forEach(d => {
+      _data = { ..._data, [d]: props.item[d] }
+    })
+
   const [EPItem, setItem] = useState(_item) // eslint-disable-line
   const [selectedTab, toggleTab] = useState('general') // eslint-disable-line
   const [updatedCode, setCode] = useState('') // eslint-disable-line
+  const [payload, setPayload] = useState('') // eslint-disable-line
 
-  const requestClose = _ => {
-    props.closeRequested && props.closeRequested()
+  const requestClose = _reload => {
+    props.closeRequested && props.closeRequested(_reload)
   }
 
   const updateContent = _ => {
     let __item = EPItem
-    updateItem(__item.id, { ...__item, element: btoa(updatedCode) })
-    requestClose()
+    //console.log({ ...__item, element: btoa(updatedCode) })
+    btoa(updatedCode) !== ''
+      ? updateItem(__item.id, { ...__item, element: btoa(updatedCode) })
+      : updateItem(__item.id, __item)
+    requestClose(true)
   }
 
   const handleEditorChange = (...a) => {
@@ -40,15 +52,15 @@ export default function ElementProperties(props) {
   }
 
   return createPortal(
-    <div
-      className='fixed top-0 left-0 w-full h-full bg-gray-500 bg-opacity-75 transition-opacity flex items-center justify-center'
-      style={{ zIndex: 1100 }}
-    >
+    <div className='fixed top-0 left-0 right-0 bottom-0 h-full bg-white' style={{ zIndex: 1100 }}>
       <div
-        className='bg-white rounded-lg p-7'
-        style={{ boxShadow: '0 10px 40px 0 rgb(47 47 47 / 10%)' }}
+        className='bg-white rounded-lg p-7 h-full grid grid-cols-1'
+        style={{
+          boxShadow: '0 10px 40px 0 rgb(47 47 47 / 10%)',
+          gridTemplateRows: '48px max-content 62px',
+        }}
       >
-        <div className='tabstrip  flex flex-col sm:flex-row mb-7'>
+        <div className='tabstrip  flex flex-row mb-7 h-10'>
           <span
             className={`w-auto p-2 text-sm block hover:text-blue-500 focus:outline-none cursor-pointer font-medium${
               selectedTab === 'general'
@@ -72,47 +84,57 @@ export default function ElementProperties(props) {
         </div>
 
         <div className='body w-full'>
-          {selectedTab === 'general' &&
-            Object.keys(EPItem)
-              .sort()
-              .map(key => (
-                <div key={key} className='grid grid-cols-5 my-2 gap-10'>
-                  <div>{key}</div>
-                  <div className='w-full col-span-4'>
-                    <input
-                      type='text'
-                      className={`w-full bg-gray-100 px-2 py-1 rounded${
-                        ['parent_id', 'id', 'type'].indexOf(key) === -1
-                          ? ' hover:bg-gray-200'
-                          : ' bg-gray-300'
-                      }`}
-                      value={EPItem[key]}
-                      disabled={['parent_id', 'id', 'type'].indexOf(key) > -1}
-                      onChange={ev => setItem({ ...EPItem, [key]: ev.target.value })}
-                    />
+          {selectedTab === 'general' && (
+            <>
+              {Object.keys(EPItem)
+                .sort()
+                .map(key => (
+                  <div key={key} className='grid grid-cols-5 my-2 gap-10'>
+                    <div>{key}</div>
+                    <div className='w-full col-span-4'>
+                      <input
+                        type='text'
+                        className={`w-full bg-gray-100 px-2 py-1 rounded${
+                          ['parent_id', 'id', 'type'].indexOf(key) === -1
+                            ? ' hover:bg-gray-200'
+                            : ' bg-gray-300'
+                        }`}
+                        value={EPItem[key]}
+                        disabled={['parent_id', 'id', 'type'].indexOf(key) > -1}
+                        onChange={ev => setItem({ ...EPItem, [key]: ev.target.value })}
+                      />
+                    </div>
                   </div>
+                ))}
+              <div className='grid grid-cols-5 my-2 gap-10'>
+                <div />
+                <div
+                  contentEditable
+                  className='w-full col-span-4 h-40 bg-gray-100 px-2 py-1 rounded text-sm overflow-scroll hover:bg-gray-200 focus:bg-gray-300'
+                  onChange={ev => setPayload(ev.target.innerText)}
+                  // onInput={ev => {
+                  //   let text = JSON.parse(ev.target.innerText.replace(/\n\s+/g, ''))
+                  //   console.log({ ...item, ...text })
+                  //   setPayload(ev.target.innerText.replace(/\n\s+/g, ''))
+                  // }}
+                >
+                  <code>{JSON.stringify(_data)}</code>
                 </div>
-              ))}
-
+              </div>
+            </>
+          )}
           {selectedTab === 'render' && (
             <div className=''>
               <p className='font-mono text-xs'>
-                <span className='text-purple-500'>{'import'}</span>
-                {' EditModeWrapper '}
+                <span className='text-purple-500'>{'const'}</span>
+                {` { EditModeWrapper, ElementProperties, GridElement, PageElement, PostElement, PostPageElement, MasonryElement } `}
                 <span className='text-purple-500'>{'from '}</span>
-                <span className='text-green-500'>{"'./EditModeWrapper'"}</span>
+                <span className='text-green-500'>{'elements'}</span>
               </p>
-              <p className='font-mono text-xs'>
-                <span className='text-purple-500'>{'import'}</span>
-                {' PostElement '}
-                <span className='text-purple-500'>{'from '}</span>
-                <span className='text-green-500'>{"'./PostElement'"}</span>
-              </p>
-              <br />
               <p className='mb-4 font-mono text-xs'>
                 <span className='text-purple-500'>{'function '}</span>
                 {'('}
-                <span className='text-orange-400'>{'props'}</span>
+                <span className='text-orange-400'>{'React, elements, props'}</span>
                 {') {'}
               </p>
               <Editor
@@ -143,15 +165,15 @@ export default function ElementProperties(props) {
           )}
         </div>
 
-        <div className='footer flex justify-center pt-7 align-bottom'>
+        <div className='footer flex justify-center align-bottom h-10 pt-2'>
           <button
-            className='inline-block rounded-md border cursor-pointer px-3 py-1 border-gray-300'
-            onClick={_ => requestClose()}
+            className='inline-block rounded-md border cursor-pointer px-5 py-1 border-gray-300'
+            onClick={_ => requestClose(false)}
           >
             Close
           </button>
           <button
-            className='ml-3 inline-block rounded-md cursor-pointer px-3 py-1 bg-blue-500 text-white'
+            className='ml-3 inline-block rounded-md cursor-pointer px-5 py-1 bg-blue-500 text-white'
             onClick={_ => updateContent()}
           >
             Save

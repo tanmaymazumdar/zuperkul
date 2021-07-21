@@ -1,4 +1,6 @@
+import DynamicElement from './DynamicElement'
 import GridElement from './GridElement'
+import MarkdownElement from './MarkdownElement'
 import PageElement from './PageElement'
 import PostPageElement from './PostPageElement'
 
@@ -12,6 +14,10 @@ export default function MatterView(props) {
         return <PostPageElement {...props} />
       case 'grid':
         return <GridElement {...props} />
+      case 'masonry':
+        return <DynamicElement {...props} />
+      case 'markdown':
+        return <MarkdownElement {...props} />
       default:
         return <div className='text-sm text-gray-400'>[missing item or not implemented yet]</div>
     }

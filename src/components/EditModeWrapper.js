@@ -19,16 +19,29 @@ export default function EditModeWrapper(props) {
   const [menu, toggleMenu] = useState(false) // eslint-disable-line
   const allowAddCard = item?.type === 'card-container'
   const allowAddElement =
-    ['page', 'grid'].indexOf(
+    ['page', 'grid', 'masonry'].indexOf(
       item?.type === 'post-page' || item?.type === 'postmini-page' ? '' : item.type,
     ) >= 0
 
-  const addGrid = () => {
+  function _addItem(type) {
     addItem({
       parent_id: item.id,
-      type: 'grid',
-      columns: 3,
+      type,
       created_at: Date.now(),
+    })
+
+    reloadParent.setReload(++reloadParent.reload)
+  }
+
+  function addTile() {
+    addItem({
+      parent_id: item.id,
+      type: 'tile',
+      title: 'Untitled',
+      cssClass: '',
+      element: 'TileElement',
+      created_at: Date.now(),
+      // style: JSON.stringify({ blockSize: `${parseInt(Math.random() * 10)}em` }),
     })
 
     reloadParent.setReload(++reloadParent.reload)
@@ -105,7 +118,8 @@ export default function EditModeWrapper(props) {
       )}
 
       <div
-        className={'edit-mode-content block' + (props.className ? ` ${props.className} pt-7` : '')}
+        // className={'edit-mode-content block' + (props.className ? ` ${props.className} pt-7` : '')}
+        className={`edit-mode-content block${props.className ? ` ${props.className} pt-7` : ''}`}
       >
         {props.children}
       </div>
@@ -151,6 +165,8 @@ export default function EditModeWrapper(props) {
                     ? 'add_page_item'
                     : item.type === 'grid'
                     ? 'add_grid_item'
+                    : item.type === 'masonry'
+                    ? 'add_tile_item'
                     : 'add'
                 toggleMenu(menu === type ? null : type)
               }}
@@ -171,10 +187,26 @@ export default function EditModeWrapper(props) {
                 <ul className='absolute top-full right-0 list-none bg-gray-200 m-0 p-0 min-w-full'>
                   <li
                     className='text-warm-gray-700 hover:bg-gray-900 hover:text-warm-gray-50'
-                    onClick={_ => addGrid()}
+                    onClick={_ => _addItem('grid')}
                   >
                     <span className='flex py-2 px-4 cursor-pointer text-sm' title='clone'>
                       <div className='pr-2 align-middle pt-1 text-sm' /> Grid
+                    </span>
+                  </li>
+                  <li
+                    className='text-warm-gray-700 hover:bg-gray-900 hover:text-warm-gray-50'
+                    onClick={_ => _addItem('masonry')}
+                  >
+                    <span className='flex py-2 px-4 cursor-pointer text-sm' title='clone'>
+                      <div className='pr-2 align-middle pt-1 text-sm' /> Masonry
+                    </span>
+                  </li>
+                  <li
+                    className='text-warm-gray-700 hover:bg-gray-900 hover:text-warm-gray-50'
+                    onClick={_ => _addItem('markdown')}
+                  >
+                    <span className='flex py-2 px-4 cursor-pointer text-sm' title='clone'>
+                      <div className='pr-2 align-middle pt-1 text-sm' /> Markdown
                     </span>
                   </li>
                 </ul>
@@ -196,6 +228,19 @@ export default function EditModeWrapper(props) {
                   >
                     <span className='flex py-2 px-4 cursor-pointer text-sm' title='post-mini'>
                       <div className='pr-2 align-middle pt-1 text-sm' /> Post Mini
+                    </span>
+                  </li>
+                </ul>
+              )}
+
+              {menu === 'add_tile_item' && (
+                <ul className='absolute top-full right-0 list-none bg-gray-200 m-0 p-0 min-w-full'>
+                  <li
+                    className='text-warm-gray-700 hover:bg-gray-900 hover:text-warm-gray-50'
+                    onClick={addTile}
+                  >
+                    <span className='flex py-2 px-4 cursor-pointer text-sm' title='post'>
+                      <div className='pr-2 align-middle pt-1 text-sm' /> Tile
                     </span>
                   </li>
                 </ul>

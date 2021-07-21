@@ -14,7 +14,7 @@ export default function GridElement(props) {
     if (renderContent.content) {
       return renderContent.content(props)
     } else {
-      return renderContent.render(React, EditModeWrapper, PostElement, props)
+      return renderContent.render(React, { EditModeWrapper, PostElement }, props)
     }
   } else {
     return (
