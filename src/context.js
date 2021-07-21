@@ -108,7 +108,7 @@ export function useEditor() {
 
 export function AppProvider(props) {
   const state = {
-    user: localStorage.getItem('auth') ? JSON.parse(localStorage.getItem('auth')) : null,
+    user: localStorage.getItem('YXV0aA==') ? JSON.parse(localStorage.getItem('YXV0aA==')) : null,
   }
   const [editMode, setEditMode] = useState(false)
   const [reload, setReload] = useState(false)
