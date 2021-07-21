@@ -11,9 +11,7 @@ export default function compile(element) {
       compilationError: null,
       evaluationError: null,
     }
-    const code = `(React, EditModeWrapper, PostElement, props) => { ${atob(
-      data[element] ? data[element] : element,
-    )} }`.replace(/\n/g, '  ')
+    const code = `(React, elements, props) => { ${atob(data[element] ? data[element] : element)} }` //.replace(/\n/g, '  ')
 
     try {
       var compiledCode = transform(code, {
