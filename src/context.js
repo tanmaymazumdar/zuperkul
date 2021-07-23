@@ -193,8 +193,6 @@ export function AppProvider(props) {
         getItem,
         updateItem,
         deleteItem,
-        db: firebase.firestore(),
-        firebase,
       }}
     />
   )
