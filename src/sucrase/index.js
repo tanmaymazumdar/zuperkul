@@ -12147,125 +12147,6 @@ class RootTransformer {
   }
 }
 
-var LF = '\n'
-var CR = '\r'
-var LinesAndColumns = (function () {
-  function LinesAndColumns(string) {
-    this.string = string
-    var offsets = [0]
-    for (var offset = 0; offset < string.length; ) {
-      switch (string[offset]) {
-        case LF:
-          offset += LF.length
-          offsets.push(offset)
-          break
-        case CR:
-          offset += CR.length
-          if (string[offset] === LF) {
-            offset += LF.length
-          }
-          offsets.push(offset)
-          break
-        default:
-          offset++
-          break
-      }
-    }
-    this.offsets = offsets
-  }
-  LinesAndColumns.prototype.locationForIndex = function (index) {
-    if (index < 0 || index > this.string.length) {
-      return null
-    }
-    var line = 0
-    var offsets = this.offsets
-    while (offsets[line + 1] <= index) {
-      line++
-    }
-    var column = index - offsets[line]
-    return { line: line, column: column }
-  }
-  LinesAndColumns.prototype.indexForLocation = function (location) {
-    var line = location.line,
-      column = location.column
-    if (line < 0 || line >= this.offsets.length) {
-      return null
-    }
-    if (column < 0 || column > this.lengthOfLine(line)) {
-      return null
-    }
-    return this.offsets[line] + column
-  }
-  LinesAndColumns.prototype.lengthOfLine = function (line) {
-    var offset = this.offsets[line]
-    var nextOffset = line === this.offsets.length - 1 ? this.string.length : this.offsets[line + 1]
-    return nextOffset - offset
-  }
-  return LinesAndColumns
-})()
-
-function formatTokens(code, tokens) {
-  if (tokens.length === 0) {
-    return ''
-  }
-  const tokenKeys = Object.keys(tokens[0]).filter(
-    k => k !== 'type' && k !== 'value' && k !== 'start' && k !== 'end' && k !== 'loc',
-  )
-  const typeKeys = Object.keys(tokens[0].type).filter(k => k !== 'label' && k !== 'keyword')
-  const headings = ['Location', 'Label', 'Raw', ...tokenKeys, ...typeKeys]
-  const lines = new LinesAndColumns(code)
-  const rows = [headings, ...tokens.map(getTokenComponents)]
-  const padding = headings.map(() => 0)
-  for (const components of rows) {
-    for (let i = 0; i < components.length; i++) {
-      padding[i] = Math.max(padding[i], components[i].length)
-    }
-  }
-  return rows
-    .map(components => components.map((component, i) => component.padEnd(padding[i])).join(' '))
-    .join('\n')
-  function getTokenComponents(token) {
-    const raw = code.slice(token.start, token.end)
-    return [
-      formatRange(token.start, token.end),
-      formatTokenType(token.type),
-      truncate(String(raw), 14),
-      // @ts-ignore: Intentional dynamic access by key.
-      ...tokenKeys.map(key => formatValue(token[key], key)),
-      // @ts-ignore: Intentional dynamic access by key.
-      ...typeKeys.map(key => formatValue(token.type[key], key)),
-    ]
-  }
-  // eslint-disable-next-line
-  function formatValue(value, key) {
-    if (value === true) {
-      return key
-    } else if (value === false || value === null) {
-      return ''
-    } else {
-      return String(value)
-    }
-  }
-  function formatRange(start, end) {
-    return `${formatPos(start)}-${formatPos(end)}`
-  }
-  function formatPos(pos) {
-    const location = lines.locationForIndex(pos)
-    if (!location) {
-      return 'Unknown'
-    } else {
-      return `${location.line + 1}:${location.column + 1}`
-    }
-  }
-}
-function truncate(s, length) {
-  if (s.length > length) {
-    return `${s.slice(0, length - 3)}...`
-  } else {
-    return s
-  }
-}
-
 /**
  * Special case code to scan for imported names in ESM TypeScript. We need to do this so we can
  * properly get globals so we can compute shadowed globals.
@@ -12336,7 +12217,7 @@ function collectNamesForNamedImport(tokens, index, importedNames) {
   }
 }
 
-function transform(code, options) {
+export function transform(code, options) {
   validateOptions(options)
   try {
     const sucraseContext = getSucraseContext(code, options)
@@ -12363,14 +12244,6 @@ function transform(code, options) {
     }
     throw e
   }
-}
-/**
- * Return a string representation of the sucrase tokens, mostly useful for
- * diagnostic purposes.
- */
-function getFormattedTokens(code, options) {
-  const tokens = getSucraseContext(code, options).tokenProcessor.tokens
-  return formatTokens(code, tokens)
 }
 /**
  * Call into the parser/tokenizer and do some further preprocessing:
@@ -12421,6 +12294,3 @@ function getSucraseContext(code, options) {
   }
   return { tokenProcessor, scopes, nameManager, importProcessor, helperManager }
 }
-
-exports.getFormattedTokens = getFormattedTokens
-exports.transform = transform
