@@ -1,8 +1,38 @@
 import EditModeWrapper from './EditModeWrapper'
 import DynamicElement from './DynamicElement'
+import marked from 'marked'
 
 export default function MarkdownElement(props) {
-  return (
+  marked.setOptions({
+    breaks: true,
+    renderer: new marked.Renderer(),
+    pedantic: false,
+    gfm: true,
+    smartLists: true,
+    smartypants: false,
+    xhtml: false,
+  })
+
+  return props.item.content ? (
+    <EditModeWrapper {...props}>
+      <h1 className='text-7xl font-black antialiased'>{props.item.title}</h1>
+      <div
+        dangerouslySetInnerHTML={{
+          __html: marked(
+            props.item.content.replace(
+              /\\n/g,
+              `
+
+`,
+            ),
+          )
+            .replace(/(\<h1 )/g, '$1class="text-7xl font-black antialiased" ')
+            .replace(/\<strong>(\w+:\<\/strong\>)/g, '<strong class="font-semibold">$1')
+            .replace(/(\<p>)/g, '<p class="text-3xl font-light antialiased"">'),
+        }}
+      />
+    </EditModeWrapper>
+  ) : (
     <EditModeWrapper {...props}>
       <DynamicElement {...props} />
     </EditModeWrapper>
