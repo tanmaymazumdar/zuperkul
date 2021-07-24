@@ -1,4 +1,4 @@
-import { transform } from '@babel/standalone'
+import { transform } from './sucrase/index'
 
 import data from './components_data'
 
@@ -14,9 +14,7 @@ export default function compile(element) {
     const code = `(React, elements, props) => { ${atob(data[element] ? data[element] : element)} }` //.replace(/\n/g, '  ')
 
     try {
-      var compiledCode = transform(code, {
-        presets: ['env', 'react'],
-      })
+      var compiledCode = transform(code, { transforms: ['jsx'] })
     } catch (err) {
       cache = {
         ...cache,
