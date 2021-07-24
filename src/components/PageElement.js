@@ -1,22 +1,18 @@
 import MatterLoader from './MatterLoader'
 import EditModeWrapper from './EditModeWrapper'
 
-function pageWrapper(item, body, _) {
-  return item?.disable ? <div className='disabled-page'>[Page Disabled]</div> : body
-}
-
 export default function PageElement(props) {
-  const { item } = props
-
-  const body = (
+  return props.item?.disable ? (
+    <div className='disabled-page'>[Page Disabled]</div>
+  ) : (
     <EditModeWrapper {...props} className='has-children'>
-      {item.contents.length > 0 ? (
-        item.contents.map((child, idx) => (
+      {props.item.contents.length > 0 ? (
+        props.item.contents.map((child, idx) => (
           <MatterLoader
             {...props}
             id={child.id}
             key={child.id}
-            parentItem={item}
+            parentItem={props.item}
             pageLevel={props.pageLevel + idx}
           />
         ))
@@ -25,10 +21,4 @@ export default function PageElement(props) {
       )}
     </EditModeWrapper>
   )
-
-  const info = item.description && (
-    <div className='text-sm text-gray-400'>[Need to implement item's description]</div>
-  )
-
-  return pageWrapper(item, body, info)
 }
