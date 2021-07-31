@@ -26,9 +26,9 @@ export default function MarkdownElement(props) {
 `,
             ),
           )
-            .replace(/(\<h1 )/g, '$1class="text-7xl font-black antialiased" ')
-            .replace(/\<strong>(\w+:\<\/strong\>)/g, '<strong class="font-semibold">$1')
-            .replace(/(\<p>)/g, '<p class="text-3xl font-light antialiased"">'),
+            .replace(/(\<h1 )/g, '$1class="text-7xl font-black antialiased" ') //eslint-disable-line
+            .replace(/\<strong>(\w+:\<\/strong\>)/g, '<strong class="font-semibold">$1') //eslint-disable-line
+            .replace(/(\<p>)/g, '<p class="text-3xl font-light antialiased"">'), //eslint-disable-line
         }}
       />
     </EditModeWrapper>
