@@ -1,8 +1,8 @@
-import MarkdownElement from './MarkdownElement'
+import EditorElement from './EditorElement'
 
 export default function TilePage(props) {
   return props.item.content ? (
-    <MarkdownElement {...props} />
+    <EditorElement {...props} />
   ) : (
     <div className='text-sm text-gray-400'>[no content]</div>
   )
