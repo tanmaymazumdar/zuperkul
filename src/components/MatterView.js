@@ -2,6 +2,7 @@ import DynamicElement from './DynamicElement'
 import GridElement from './GridElement'
 import MarkdownElement from './MarkdownElement'
 import PageElement from './PageElement'
+import TilePage from './TilePage'
 
 export default function MatterView(props) {
   const getContent = item => {
@@ -14,6 +15,8 @@ export default function MatterView(props) {
         return <DynamicElement {...props} />
       case 'markdown':
         return <MarkdownElement {...props} />
+      case 'tile-page':
+        return <TilePage {...props} />
       default:
         return <div className='text-sm text-gray-400'>[missing item or not implemented yet]</div>
     }
