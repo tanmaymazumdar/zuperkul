@@ -5,10 +5,9 @@ import Header from '@editorjs/header'
 import List from '@editorjs/list'
 import Marker from '@editorjs/marker'
 import Paragraph from '@editorjs/paragraph'
-import loadable from '@loadable/component'
+import EditModeWrapper from './EditModeWrapper'
 
 import { useApp } from '../context'
-const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
 
 const EDITOR_JS_TOOLS = {
   marker: {
