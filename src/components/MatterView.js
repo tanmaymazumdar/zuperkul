@@ -1,8 +1,10 @@
-import DynamicElement from './DynamicElement'
-import GridElement from './GridElement'
-import MarkdownElement from './MarkdownElement'
-import PageElement from './PageElement'
-import TilePage from './TilePage'
+import loadable from '@loadable/component'
+
+const DynamicElement = loadable(() => import('./DynamicElement'))
+const GridElement = loadable(() => import('./GridElement'))
+const MarkdownElement = loadable(() => import('./MarkdownElement'))
+const PageElement = loadable(() => import('./PageElement'))
+const TilePage = loadable(() => import('./TilePage'))
 
 export default function MatterView(props) {
   const getContent = item => {

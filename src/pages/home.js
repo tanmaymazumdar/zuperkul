@@ -1,7 +1,8 @@
 import { useLocation } from 'react-router'
+import loadable from '@loadable/component'
 
 import { useApp } from '../context'
-import Main from './main'
+const Main = loadable(() => import('./main'))
 
 export default function Home() {
   const { state, edit } = useApp()

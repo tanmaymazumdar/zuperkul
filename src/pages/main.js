@@ -1,4 +1,6 @@
-import MatterLoader from '../components/MatterLoader'
+import loadable from '@loadable/component'
+
+const MatterLoader = loadable(() => import('../components/MatterLoader'))
 
 export default function Main(props) {
   return (

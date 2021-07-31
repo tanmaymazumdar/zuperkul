@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import loadable from '@loadable/component'
 
 import { useApp } from '../context'
-import ElementProperties from './ElementProperties'
+const ElementProperties = loadable(() => import('./ElementProperties'))
 
 export default function EditModeWrapper(props) {
   const { edit, addItem, deleteItem, reloadParent } = useApp()

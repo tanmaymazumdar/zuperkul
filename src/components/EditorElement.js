@@ -5,8 +5,8 @@ import Header from '@editorjs/header'
 import List from '@editorjs/list'
 import Marker from '@editorjs/marker'
 import Paragraph from '@editorjs/paragraph'
-
 import EditModeWrapper from './EditModeWrapper'
+
 import { useApp } from '../context'
 
 const EDITOR_JS_TOOLS = {

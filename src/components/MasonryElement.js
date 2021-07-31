@@ -1,5 +1,7 @@
-import EditModeWrapper from './EditModeWrapper'
-import TileElement from './TileElement'
+import loadable from '@loadable/component'
+
+const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
+const TileElement = loadable(() => import('./TileElement'))
 
 export default function MasonryElement(props) {
   if (!props.item) return null

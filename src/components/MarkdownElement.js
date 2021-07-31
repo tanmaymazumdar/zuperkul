@@ -1,6 +1,8 @@
-import EditModeWrapper from './EditModeWrapper'
-import DynamicElement from './DynamicElement'
 import marked from 'marked'
+import loadable from '@loadable/component'
+
+const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
+const DynamicElement = loadable(() => import('./DynamicElement'))
 
 export default function MarkdownElement(props) {
   marked.setOptions({
