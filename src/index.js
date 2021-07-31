@@ -1,9 +1,11 @@
 import { render } from 'react-dom'
+import loadable from '@loadable/component'
 
 import './index.css'
-import App from './App'
 import { AppProvider } from './context'
 import reportWebVitals from './reportWebVitals'
+
+const App = loadable(() => import('./App'))
 
 render(
   <AppProvider>

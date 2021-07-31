@@ -1,15 +1,16 @@
 import * as React from 'react'
 import marked from 'marked'
+import loadable from '@loadable/component'
 
-import EditModeWrapper from './EditModeWrapper'
-import ElementProperties from './ElementProperties'
-import GridElement from './GridElement'
-import PageElement from './PageElement'
-import PostElement from './PostElement'
-import MarkdownElement from './MarkdownElement'
-import MasonryElement from './MasonryElement'
-import TileElement from './TileElement'
 import compile from '../jsCompiler'
+const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
+const ElementProperties = loadable(() => import('./ElementProperties'))
+const GridElement = loadable(() => import('./GridElement'))
+const PageElement = loadable(() => import('./PageElement'))
+const PostElement = loadable(() => import('./PostElement'))
+const MarkdownElement = loadable(() => import('./MarkdownElement'))
+const MasonryElement = loadable(() => import('./MasonryElement'))
+const TileElement = loadable(() => import('./TileElement'))
 
 export default function DynamicElement(props) {
   const { item } = props

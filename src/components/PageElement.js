@@ -1,5 +1,7 @@
-import MatterLoader from './MatterLoader'
-import EditModeWrapper from './EditModeWrapper'
+import loadable from '@loadable/component'
+
+const MatterLoader = loadable(() => import('./MatterLoader'))
+const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
 
 export default function PageElement(props) {
   return props.item?.disable ? (

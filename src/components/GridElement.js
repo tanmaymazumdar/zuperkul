@@ -1,7 +1,10 @@
 import * as React from 'react'
-import EditModeWrapper from './EditModeWrapper'
-import PostElement from './PostElement'
+import loadable from '@loadable/component'
+
 import compile from '../jsCompiler'
+
+const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
+const PostElement = loadable(() => import('./PostElement'))
 
 export default function GridElement(props) {
   const { item } = props
