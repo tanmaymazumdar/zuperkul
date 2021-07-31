@@ -10,11 +10,26 @@ import EditModeWrapper from './EditModeWrapper'
 import { useApp } from '../context'
 
 const EDITOR_JS_TOOLS = {
-  marker: Marker,
-  list: List,
-  code: Code,
-  header: Header,
-  paragraph: Paragraph,
+  marker: {
+    class: Marker,
+    inlineToolbar: true,
+  },
+  list: {
+    class: List,
+    inlineToolbar: true,
+  },
+  code: {
+    class: Code,
+    inlineToolbar: true,
+  },
+  header: {
+    class: Header,
+    inlineToolbar: true,
+  },
+  paragraph: {
+    class: Paragraph,
+    inlineToolbar: true,
+  },
 }
 
 export default function EditorElement(props) {
@@ -30,6 +45,7 @@ export default function EditorElement(props) {
         holder: container.current,
         tools: EDITOR_JS_TOOLS,
         readOnly: false, // based on super_admin level
+        data: item.content,
       })
     } else {
       _editor = new EditorJS({
@@ -64,7 +80,19 @@ export default function EditorElement(props) {
           Save
         </button>
       )}
-      <h1 className='text-7xl font-black antialiased'>{props.item.title}</h1>
+      {edit.editMode ? (
+        <input
+          className='text-7xl font-black antialiased outline-none text-center'
+          defaultValue={props.item.title}
+          onChange={ev => {
+            setItem({ ...item, title: ev.target.value })
+          }}
+        />
+      ) : (
+        <h1 className='text-7xl font-black antialiased outline-none text-center'>
+          {props.item.title}
+        </h1>
+      )}
       <div ref={container}></div>
     </EditModeWrapper>
   ) : (
