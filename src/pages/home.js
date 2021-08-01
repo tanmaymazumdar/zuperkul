@@ -54,6 +54,17 @@ export default function Home() {
         </div>
       )}
 
+      {id !== 'main' && (
+        <div className='max-w-6xl bg-white mx-auto py-4 mt-10 px-5'>
+          <h1
+            className='my_logo m-0'
+            style={{ fontSize: '2em', fontWeight: 100, textAlign: 'center' }}
+          >
+            Tanmay R. Mazumdar
+          </h1>
+        </div>
+      )}
+
       <Main id={id} />
 
       <footer className='py-4 mb-10 mx-16 text-center sm:py-8 sm:mb-14'>
