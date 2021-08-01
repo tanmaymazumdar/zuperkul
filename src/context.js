@@ -182,6 +182,16 @@ export function AppProvider(props) {
       })
   }
 
+  async function getHeaderConfig() {
+    let res = {}
+    let doc = await collection.doc('header').get()
+    if (doc.exists) {
+      res = doc.data()
+    }
+
+    return res
+  }
+
   return (
     <AppContext.Provider
       {...props}
@@ -193,6 +203,7 @@ export function AppProvider(props) {
         getItem,
         updateItem,
         deleteItem,
+        getHeaderConfig,
       }}
     />
   )
