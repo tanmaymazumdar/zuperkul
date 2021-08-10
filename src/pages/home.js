@@ -9,7 +9,9 @@ export default function Home() {
   const [config, setConfig] = useState(null)
   const { state, edit, getHeaderConfig } = useApp()
   let { pathname } = useLocation()
-  const id = pathname === '/' ? 'main' : pathname.substr(1)
+  const id = ['/', '/category/business', '/category/nutrition', '/category/tech']
+    ? 'main'
+    : pathname.substr(1)
 
   useEffect(() => {
     getHeaderConfig().then(res => setConfig(res))
@@ -56,16 +58,17 @@ export default function Home() {
         </div>
       ) : null}
 
-      {id !== 'main' && (
-        <div className='max-w-6xl bg-white mx-auto py-4 mt-10 px-5'>
-          <h1
-            className='my_logo m-0'
-            style={{ fontSize: '2em', fontWeight: 100, textAlign: 'center' }}
-          >
-            Tanmay R. Mazumdar
-          </h1>
-        </div>
-      )}
+      {id !== 'main' &&
+        ['category/business', 'category/nutrition', 'category/tech'].indexOf(id) === -1 && (
+          <div className='max-w-6xl bg-white mx-auto py-4 mt-10 px-5'>
+            <h1
+              className='my_logo m-0'
+              style={{ fontSize: '2em', fontWeight: 100, textAlign: 'center' }}
+            >
+              Tanmay R. Mazumdar
+            </h1>
+          </div>
+        )}
 
       <Main id={id} />
 

@@ -7,8 +7,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <Switch>
-        <Route path='/' component={HomePage} />
+        <Route path='/category/:id' component={HomePage} />
         <Route path='/:id' component={HomePage} />
+        <Route path='/' component={HomePage} />
       </Switch>
     </BrowserRouter>
   )

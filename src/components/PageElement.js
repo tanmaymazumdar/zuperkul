@@ -10,13 +10,7 @@ export default function PageElement(props) {
     <EditModeWrapper {...props} className='has-children'>
       {props.item.contents.length > 0 ? (
         props.item.contents.map((child, idx) => (
-          <MatterLoader
-            {...props}
-            id={child.id}
-            key={child.id}
-            parentItem={props.item}
-            pageLevel={props.pageLevel + idx}
-          />
+          <MatterLoader {...props} id={child.id} key={child.id} pageLevel={props.pageLevel + idx} />
         ))
       ) : (
         <div className='text-sm text-gray-400'>[no content]</div>
