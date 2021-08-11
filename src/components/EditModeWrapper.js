@@ -32,11 +32,13 @@ export default function EditModeWrapper(props) {
   function addTile() {
     addItem({
       parent_id: item.id,
-      type: 'tile',
+      type: 'tile-page',
       title: 'Untitled',
-      cssClass: '',
+      cssClass: 'flex bg-amber-200 p-10 px-7 rounded',
       element: 'TileElement',
       created_at: Date.now(),
+      isDraft: true,
+      category: '',
       // style: JSON.stringify({ blockSize: `${parseInt(Math.random() * 10)}em` }),
     })
 

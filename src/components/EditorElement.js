@@ -33,11 +33,15 @@ const EDITOR_JS_TOOLS = {
 }
 
 export default function EditorElement(props) {
-  const container = useRef()
-  const { edit, updateItem } = useApp()
-  const [editor, setEditor] = useState(null)
-  const [item, setItem] = useState(props.item)
+  if (!props.item) return null
 
+  const container = useRef() // eslint-disable-line
+  const { edit, updateItem, months } = useApp() // eslint-disable-line
+  const [editor, setEditor] = useState(null) // eslint-disable-line
+  const [item, setItem] = useState(props.item) // eslint-disable-line
+  const date = new Date(props.item.created_at)
+
+  // eslint-disable-next-line
   useEffect(() => {
     let _editor
     if (container.current && edit.editMode) {
@@ -89,10 +93,13 @@ export default function EditorElement(props) {
           }}
         />
       ) : (
-        <h1 className='text-7xl font-black antialiased outline-none text-center'>
+        <h1 className='text-7xl font-black antialiased outline-none text-center my-5'>
           {props.item.title}
         </h1>
       )}
+      <p className='text-center font-semibold text-gray-500 tracking-widest mb-10'>{`${months[
+        date.getMonth()
+      ].toUpperCase()} ${date.getDate()} ${date.getFullYear()}`}</p>
       <div ref={container}></div>
     </EditModeWrapper>
   ) : (

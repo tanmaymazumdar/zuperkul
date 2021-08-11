@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router'
 import loadable from '@loadable/component'
 
@@ -8,14 +8,18 @@ const Main = loadable(() => import('./main'))
 export default function Home() {
   const [config, setConfig] = useState(null)
   const { state, edit, getHeaderConfig } = useApp()
-  let location = useLocation()
-  const id = location.pathname === '/' ? 'main' : location.pathname.substr(1)
+  let { pathname } = useLocation()
+  const id = ['/', '/category/business', '/category/nutrition', '/category/tech']
+    ? 'main'
+    : pathname.substr(1)
 
-  getHeaderConfig().then(res => setConfig(res))
+  useEffect(() => {
+    getHeaderConfig().then(res => setConfig(res))
+  }, []) // eslint-disable-line
 
   return (
     <>
-      {config && !config.hide && (
+      {(config && !config.hide) || process.env.NODE_ENV === 'development' ? (
         <div className='max-w-6xl h-16 bg-white mx-auto flex py-4 my-10 px-5'>
           <a className='text-2xl font-medium flex' href='/'>
             <span className='font-light'>tanmay</span>&nbsp;R.&nbsp;
@@ -52,18 +56,19 @@ export default function Home() {
             <a href='/'>Contact</a>
           </div>
         </div>
-      )}
+      ) : null}
 
-      {id !== 'main' && (
-        <div className='max-w-6xl bg-white mx-auto py-4 mt-10 px-5'>
-          <h1
-            className='my_logo m-0'
-            style={{ fontSize: '2em', fontWeight: 100, textAlign: 'center' }}
-          >
-            Tanmay R. Mazumdar
-          </h1>
-        </div>
-      )}
+      {id !== 'main' &&
+        ['category/business', 'category/nutrition', 'category/tech'].indexOf(id) === -1 && (
+          <div className='max-w-6xl bg-white mx-auto py-4 mt-10 px-5'>
+            <h1
+              className='my_logo m-0'
+              style={{ fontSize: '2em', fontWeight: 100, textAlign: 'center' }}
+            >
+              Tanmay R. Mazumdar
+            </h1>
+          </div>
+        )}
 
       <Main id={id} />
 
