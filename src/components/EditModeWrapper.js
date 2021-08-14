@@ -39,7 +39,8 @@ export default function EditModeWrapper(props) {
       created_at: Date.now(),
       isDraft: true,
       category: '',
-      // style: JSON.stringify({ blockSize: `${parseInt(Math.random() * 10)}em` }),
+      style: '',
+      content: {}
     })
 
     reloadParent.setReload(++reloadParent.reload)

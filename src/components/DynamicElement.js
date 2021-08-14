@@ -2,6 +2,7 @@ import * as React from 'react'
 import marked from 'marked'
 import loadable from '@loadable/component'
 
+import { useApp } from '../context'
 import compile from '../jsCompiler'
 const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
 const ElementProperties = loadable(() => import('./ElementProperties'))
@@ -14,6 +15,7 @@ const TileElement = loadable(() => import('./TileElement'))
 
 export default function DynamicElement(props) {
   const { item } = props
+  const { months } = useApp()
 
   if (!item) return null
 
@@ -35,6 +37,7 @@ export default function DynamicElement(props) {
               MasonryElement,
               TileElement,
               marked,
+              months
             },
             props,
           )

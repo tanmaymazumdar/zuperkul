@@ -12,7 +12,7 @@ export default function MasonryElement(props) {
         className='grid gap-1 mb-8'
         style={{
           gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
-          gridAutoRows: '200px',
+          gridAutoRows: '1fr',
           gridAutoFlow: 'dense',
         }}
       >
