@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useApp } from '../context'
 import loadable from '@loadable/component'
 
-const MatterView = loadable(() => import('./MatterView'))
+const MatterView = loadable(_ => import('./MatterView'))
 
 export default function MatterLoader(props) {
   let { id, pageLevel, params } = props

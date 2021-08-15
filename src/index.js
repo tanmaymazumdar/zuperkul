@@ -5,7 +5,7 @@ import './index.css'
 import { AppProvider } from './context'
 import reportWebVitals from './reportWebVitals'
 
-const App = loadable(() => import('./App'))
+const App = loadable(_ => import('./App'))
 
 render(
   <AppProvider>

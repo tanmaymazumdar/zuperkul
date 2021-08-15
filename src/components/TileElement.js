@@ -1,5 +1,4 @@
 import DynamicElement from './DynamicElement'
 
-export default function TileElement(props) {
-  return <DynamicElement {...props} />
-}
+// eslint-disable-next-line
+export default props => <DynamicElement {...props} />

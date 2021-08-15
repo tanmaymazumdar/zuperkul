@@ -42,26 +42,29 @@ export default function EditorElement(props) {
   const date = new Date(props.item.created_at)
 
   // eslint-disable-next-line
-  useEffect(() => {
-    let _editor
-    if (container.current && edit.editMode) {
-      _editor = new EditorJS({
-        holder: container.current,
-        tools: EDITOR_JS_TOOLS,
-        readOnly: false, // based on super_admin level
-        data: item.content,
-      })
-    } else {
-      _editor = new EditorJS({
-        holder: container.current,
-        tools: EDITOR_JS_TOOLS,
-        readOnly: true, // based on super_admin level
-        data: item.content,
-      })
-    }
+  useEffect(
+    _ => {
+      let _editor
+      if (container.current && edit.editMode) {
+        _editor = new EditorJS({
+          holder: container.current,
+          tools: EDITOR_JS_TOOLS,
+          readOnly: false, // based on super_admin level
+          data: item.content,
+        })
+      } else {
+        _editor = new EditorJS({
+          holder: container.current,
+          tools: EDITOR_JS_TOOLS,
+          readOnly: true, // based on super_admin level
+          data: item.content,
+        })
+      }
 
-    setEditor(_editor)
-  }, [container, edit.editMode]) // eslint-disable-line
+      setEditor(_editor)
+    },
+    [container, edit.editMode], // eslint-disable-line
+  )
 
   return props.item.content ? (
     <EditModeWrapper {...props}>

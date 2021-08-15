@@ -2,7 +2,7 @@ import { useState } from 'react'
 import loadable from '@loadable/component'
 
 import { useApp } from '../context'
-const ElementProperties = loadable(() => import('./ElementProperties'))
+const ElementProperties = loadable(_ => import('./ElementProperties'))
 
 export default function EditModeWrapper(props) {
   const { edit, addItem, deleteItem, reloadParent } = useApp()
@@ -40,7 +40,7 @@ export default function EditModeWrapper(props) {
       isDraft: true,
       category: '',
       style: '',
-      content: {}
+      content: {},
     })
 
     reloadParent.setReload(++reloadParent.reload)
@@ -65,7 +65,7 @@ export default function EditModeWrapper(props) {
   }
 
   return (
-    <div className='edit-mode-wrapper relative'>
+    <div className='edit-mode-wrapper relative py-5'>
       {message && <div className='message'>{message}</div>}
 
       {showPrompt === 'delete' && (

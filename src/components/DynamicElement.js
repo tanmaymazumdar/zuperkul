@@ -4,14 +4,14 @@ import loadable from '@loadable/component'
 
 import { useApp } from '../context'
 import compile from '../jsCompiler'
-const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
-const ElementProperties = loadable(() => import('./ElementProperties'))
-const GridElement = loadable(() => import('./GridElement'))
-const PageElement = loadable(() => import('./PageElement'))
-const PostElement = loadable(() => import('./PostElement'))
-const MarkdownElement = loadable(() => import('./MarkdownElement'))
-const MasonryElement = loadable(() => import('./MasonryElement'))
-const TileElement = loadable(() => import('./TileElement'))
+const EditModeWrapper = loadable(_ => import('./EditModeWrapper'))
+const ElementProperties = loadable(_ => import('./ElementProperties'))
+const GridElement = loadable(_ => import('./GridElement'))
+const PageElement = loadable(_ => import('./PageElement'))
+const PostElement = loadable(_ => import('./PostElement'))
+const MarkdownElement = loadable(_ => import('./MarkdownElement'))
+const MasonryElement = loadable(_ => import('./MasonryElement'))
+const TileElement = loadable(_ => import('./TileElement'))
 
 export default function DynamicElement(props) {
   const { item } = props
@@ -37,7 +37,7 @@ export default function DynamicElement(props) {
               MasonryElement,
               TileElement,
               marked,
-              months
+              months,
             },
             props,
           )
