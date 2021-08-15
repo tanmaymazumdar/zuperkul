@@ -3,7 +3,7 @@ import { useRouteMatch } from 'react-router'
 import loadable from '@loadable/component'
 
 import { useApp } from '../context'
-const Main = loadable(() => import('./main'))
+const Main = loadable(_ => import('./main'))
 
 export default function Home() {
   const [config, setConfig] = useState(null)
@@ -13,7 +13,7 @@ export default function Home() {
   let id =
     path === '/' ? 'main' : path === '/:id' ? params.id : path === '/category/:id' ? 'main' : ''
 
-  useEffect(() => {
+  useEffect(_ => {
     getHeaderConfig().then(res => setConfig(res))
   }, []) // eslint-disable-line
 

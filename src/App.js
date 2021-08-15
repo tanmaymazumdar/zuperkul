@@ -1,7 +1,7 @@
 import { BrowserRouter, Switch, Route } from 'react-router-dom'
 import loadable from '@loadable/component'
 
-const HomePage = loadable(() => import('./pages/home'))
+const HomePage = loadable(_ => import('./pages/home'))
 
 export default function App() {
   return (

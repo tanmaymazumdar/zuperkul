@@ -3,8 +3,8 @@ import loadable from '@loadable/component'
 
 import compile from '../jsCompiler'
 
-const EditModeWrapper = loadable(() => import('./EditModeWrapper'))
-const PostElement = loadable(() => import('./PostElement'))
+const EditModeWrapper = loadable(_ => import('./EditModeWrapper'))
+const PostElement = loadable(_ => import('./PostElement'))
 
 export default function GridElement(props) {
   const { item } = props

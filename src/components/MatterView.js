@@ -1,11 +1,11 @@
 import loadable from '@loadable/component'
 
-const CategoriesElement = loadable(() => import('./CategoriesElement'))
-const DynamicElement = loadable(() => import('./DynamicElement'))
-const GridElement = loadable(() => import('./GridElement'))
-const MarkdownElement = loadable(() => import('./MarkdownElement'))
-const PageElement = loadable(() => import('./PageElement'))
-const TilePage = loadable(() => import('./TilePage'))
+const CategoriesElement = loadable(_ => import('./CategoriesElement'))
+const DynamicElement = loadable(_ => import('./DynamicElement'))
+const GridElement = loadable(_ => import('./GridElement'))
+const MarkdownElement = loadable(_ => import('./MarkdownElement'))
+const PageElement = loadable(_ => import('./PageElement'))
+const TilePage = loadable(_ => import('./TilePage'))
 
 export default function MatterView(props) {
   const getContent = item => {
